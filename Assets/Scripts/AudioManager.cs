@@ -18,6 +18,7 @@ public class AudioManager : MonoBehaviour
     {
         _popupReferenceController.SettingsMenuViewPresenter.MusicToggleClickedHandler += OnMusicToggleState;
         _popupReferenceController.SettingsMenuViewPresenter.SoundToggleClickedHandler += OnSoundToggleState;
+        
         _popupReferenceController.OptionsMenuViewPresenter.OnSoundSliderValueChanged += OnSoundValueChanged;
         _popupReferenceController.OptionsMenuViewPresenter.OnMusicSliderValueChanged += OnMusicValueChanged;
     }
@@ -26,6 +27,7 @@ public class AudioManager : MonoBehaviour
     {
         _popupReferenceController.SettingsMenuViewPresenter.MusicToggleClickedHandler -= OnMusicToggleState; 
         _popupReferenceController.SettingsMenuViewPresenter.SoundToggleClickedHandler -= OnSoundToggleState;
+        
         _popupReferenceController.OptionsMenuViewPresenter.OnSoundSliderValueChanged -= OnSoundValueChanged;
         _popupReferenceController.OptionsMenuViewPresenter.OnMusicSliderValueChanged -= OnMusicValueChanged;
     }
@@ -34,7 +36,8 @@ public class AudioManager : MonoBehaviour
     {
         if (musicSource == null)
             return;
-
+        
+        Debug.LogError($"Music Value {value}");
         musicSource.volume = value;
     }
 
@@ -43,13 +46,16 @@ public class AudioManager : MonoBehaviour
         if (soundSource == null)
             return;
 
+        Debug.LogError($"Sound Value {value}");
         soundSource.volume = value;
     }
 
     private void OnMusicToggleState()
-    {        
+    {
         if (musicSource == null)
             return;
+        
+        Debug.LogError("Music Toggle");
         
         if (musicSource.isPlaying) 
         {
@@ -63,6 +69,8 @@ public class AudioManager : MonoBehaviour
     {
         if (soundSource == null) 
             return;
+        
+        Debug.LogError("Sound Toggle");
         
         if (soundSource.isPlaying)
         {

@@ -9,7 +9,7 @@ public class AppController : MonoBehaviour
     public PopupManager PopupManagerInstance;
     public static AppController AppControllerInstance;
 
-    private void Start()
+    private void Awake()
     {
         DontDestroyOnLoad(this);
         AppControllerInstance = this;
