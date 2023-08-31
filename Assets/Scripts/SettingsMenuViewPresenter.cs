@@ -46,8 +46,6 @@ public class SettingsMenuViewPresenter : PopupBase
 
     public override void OnHide()
     {
-        base.OnHide();
-        
         if (soundToggle != null)
         {
             soundToggle.onValueChanged.RemoveAllListeners();
@@ -62,5 +60,7 @@ public class SettingsMenuViewPresenter : PopupBase
         {
             menuButton.onClick.RemoveAllListeners();
         }
+        
+        base.OnHide();
     }
 }

@@ -21,8 +21,10 @@ public class GameLoseViewPresenter : PopupBase
 
     public override void OnHide()
     {
+        if (replayButton != null)
+        {
+            replayButton.onClick.RemoveAllListeners();
+        }
         base.OnHide();
-        if (replayButton == null) return;
-        replayButton.onClick.RemoveAllListeners();
     }
 }

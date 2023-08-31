@@ -35,8 +35,6 @@ public class OptionsMenuViewPresenter : PopupBase
 
     public override void OnHide()
     {
-        base.OnHide();
-        
         if (soundSlider != null)
         {
             soundSlider.onValueChanged.RemoveAllListeners();
@@ -46,5 +44,7 @@ public class OptionsMenuViewPresenter : PopupBase
         {
             musicSlider.onValueChanged.RemoveAllListeners();
         }
+        
+        base.OnHide();
     }
 }

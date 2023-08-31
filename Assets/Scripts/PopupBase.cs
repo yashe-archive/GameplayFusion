@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,11 +8,13 @@ public enum PopupType
     Settings,
     Options,
     Replay,
+    Exit,
 }
 
 public abstract class PopupBase : MonoBehaviour
 {
     [SerializeField] private Button closeButton;
+    public Action OnCloseButtonClicked;
 
     public PopupType popupType;
     

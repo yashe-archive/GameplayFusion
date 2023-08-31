@@ -1,31 +1,27 @@
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class PopupManager
 {
     private readonly AppController _appControllerInstance;
     private readonly PopupReferenceController _popupReferenceController;
-    private readonly List<PopupBase> _activePopups = new();
+    private  PopupBase _activePopup;
+    private readonly List<PopupBase> _previousPopups = new();
     
     public PopupManager()
     {
         _appControllerInstance = AppController.AppControllerInstance;
         _popupReferenceController = _appControllerInstance.popupReferenceControllerInstance;
-        _activePopups.Clear();
+        _previousPopups.Clear();
         
         Unsubscribe();
         Subscribe();
         
-        InitMainMenu();
+        MenuButtonClickedHandler();
     }
 
-    private void InitMainMenu()
-    {
-        _popupReferenceController.MainMenuViewPresenter.OnShow();
-        _activePopups.Add(_popupReferenceController.MainMenuViewPresenter);
-    }
-    
     private void Subscribe()
     {
         if (_popupReferenceController == null)
@@ -33,6 +29,8 @@ public class PopupManager
             Debug.LogError("Missing PopupReferenceController reference");
             return;
         }
+
+        _popupReferenceController.OnBackButtonClicked += OnBackButtonClicked;
         
         //Main Menu Subscriptions
         _popupReferenceController.MainMenuViewPresenter.PlayButtonClickedHandler += PlayButtonClickedHandler;
@@ -44,8 +42,11 @@ public class PopupManager
         
         //Game Replay Subscriptions
         _popupReferenceController.GameLoseViewPresenter.OnReplayButtonClicked += OnReplayButtonClicked;
+        
+        //Game Exit Subscriptions
+        _popupReferenceController.GameExitViewPresenter.OnExitButtonClicked += OnExitButtonClicked;
     }
-    
+
     private void Unsubscribe()
     {
         if (_popupReferenceController == null)
@@ -53,6 +54,8 @@ public class PopupManager
             Debug.LogError("Missing PopupReferenceController reference");
             return;
         }
+        
+        _popupReferenceController.OnBackButtonClicked -= OnBackButtonClicked;
         
         //Main Menu Subscriptions
         _popupReferenceController.MainMenuViewPresenter.PlayButtonClickedHandler -= PlayButtonClickedHandler;
@@ -64,6 +67,9 @@ public class PopupManager
         
         //Game Replay Subscriptions
         _popupReferenceController.GameLoseViewPresenter.OnReplayButtonClicked -= OnReplayButtonClicked;
+        
+        //Game Exit Subscriptions
+        _popupReferenceController.GameExitViewPresenter.OnExitButtonClicked -= OnExitButtonClicked;
     }
 
     private void OnReplayButtonClicked()
@@ -82,38 +88,57 @@ public class PopupManager
     private void SettingsButtonClickedHandler()
     {
         ClearLastPopup();
-        _popupReferenceController.SettingsMenuViewPresenter.OnShow();
-        _activePopups.Add(_popupReferenceController.SettingsMenuViewPresenter);
+        var popup = _popupReferenceController.SettingsMenuViewPresenter;
+        popup.OnShow();
+        _activePopup = popup;
     }
     
     private void MenuButtonClickedHandler()
     {
         ClearLastPopup();
-        _popupReferenceController.MainMenuViewPresenter.OnShow();
-        _activePopups.Add(_popupReferenceController.MainMenuViewPresenter);
+        var popup = _popupReferenceController.MainMenuViewPresenter;
+        popup.OnShow();
+        _activePopup = popup;
     }
-    
+
     private void OptionsButtonClickedHandler()
     {
         ClearLastPopup();
-        _popupReferenceController.OptionsMenuViewPresenter.OnShow();
-        _activePopups.Add(_popupReferenceController.OptionsMenuViewPresenter);
+        var popup = _popupReferenceController.OptionsMenuViewPresenter;
+        popup.OnShow();
+        _activePopup = popup;
+    }
+
+    private void SetupLastPopupList(PopupBase popupBase)
+    {
+        _previousPopups.Add(popupBase);
+    }
+
+    private void OnExitButtonClicked()
+    {
+        Application.Quit();
     }
 
     public void ClearLastPopup()
     {
-        if (_activePopups == null || _activePopups.Count == 0) return;
-        var lastActivePopup = _activePopups.Last();
-        if (lastActivePopup == null) return;
-        lastActivePopup.OnHide();
-        _activePopups.Remove(lastActivePopup);
+        if(_activePopup == null) return;
+        SetupLastPopupList(_activePopup);
+        _activePopup.OnHide();
+        _activePopup = null;
+    }
+
+    private void OnBackButtonClicked()
+    {
+        var popup = _previousPopups.Last();
+        popup.OnShow();
+        _previousPopups.Remove(popup);
     }
 
     private void ClearAllPopups()
     {
-        if (_activePopups == null || _activePopups.Count == 0) return;
-        foreach (var popupBase in _activePopups.Where(popupBase => popupBase != null)) 
-            popupBase.OnHide();
-        _activePopups.Clear();
+        if(_activePopup == null) return;
+        _activePopup.OnHide();
+        _activePopup = null;
+        _previousPopups?.Clear();
     }
 }

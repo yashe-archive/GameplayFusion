@@ -37,8 +37,6 @@ public class MainMenuViewPresenter : PopupBase
 
     public override void OnHide()
     {
-        base.OnHide();
-        
         if (playButton != null)
         {
             playButton.onClick.RemoveAllListeners();
@@ -53,5 +51,7 @@ public class MainMenuViewPresenter : PopupBase
         {
             optionsButton.onClick.RemoveAllListeners();
         }
+        
+        base.OnHide();
     }
 }
