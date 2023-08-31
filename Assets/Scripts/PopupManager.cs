@@ -7,7 +7,7 @@ public class PopupManager
 {
     private readonly AppController _appControllerInstance;
     private readonly PopupReferenceController _popupReferenceController;
-    private  PopupBase _activePopup;
+    private PopupBase _activePopup;
     private readonly List<PopupBase> _previousPopups = new();
     
     public PopupManager()
@@ -82,7 +82,10 @@ public class PopupManager
     private void PlayButtonClickedHandler()
     {
         ClearAllPopups();
-        _appControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame, null);
+        _appControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame, () =>
+        {
+            //Handle Base Game Transitions UI/ Pre-Requisites here
+        });
     }
     
     private void SettingsButtonClickedHandler()
