@@ -20,47 +20,90 @@ public class NpcManager : MonoBehaviour
             portalType.OnInternalTriggerEnter -= OnPortalInternalTriggerEnter;
             portalType.OnInternalTriggerEnter += OnPortalInternalTriggerEnter;
         }
+
+        SetLockedState(GameTypeEnum.Match3, true);
+        SetLockedState(GameTypeEnum.BrickBreaker, false);
+        SetLockedState(GameTypeEnum.NinJump, false);
+        SetLockedState(GameTypeEnum.FightingGame, false);
     }
 
-    private void OnPortalInternalTriggerEnter(GameTypeEnum obj)
+    private void OnPortalInternalTriggerEnter(GameTypeEnum obj, GameType gameType)
     {
         Debug.LogError($"{obj} Game Loading");
         switch (obj)
         {
             //TODO: Handle Scene Switching when ready
             case GameTypeEnum.Match3:
-                //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
+                if (gameType.IsUnlocked)
+                {
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
+                    break;
+                }
+                else
+                    break;
+            case GameTypeEnum.BrickBreaker:
+                if (gameType.IsUnlocked)
+                {
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BrickBreakerGame);
+                    break;
+                }
+                else
+                    break;
+            case GameTypeEnum.NinJump:
+                if (gameType.IsUnlocked)
+                {
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJump);
+                    break;
+                }
+                else
+                    break;
+            case GameTypeEnum.FightingGame:
+                if (gameType.IsUnlocked)
+                {
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.FightingGame);
+                    break;
+                }
+                else
+                    break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
+        }
+    }
+
+    private static void OnNpcInternalTriggerEnter(GameTypeEnum obj, GameType gameType)
+    {
+        switch (obj)
+        {
+            //TODO: Handle NPC Tutorial and Dialogs call here
+            case GameTypeEnum.Match3:
+                Debug.LogError(gameType.IsUnlocked ? $"Unlocked {obj}" : $"Locked {obj}");
                 break;
             case GameTypeEnum.BrickBreaker:
-                //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BrickBreakerGame);
+                Debug.LogError(gameType.IsUnlocked ? $"Unlocked {obj}" : $"Locked {obj}");
                 break;
             case GameTypeEnum.NinJump:
-                //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJump);
+                Debug.LogError(gameType.IsUnlocked ? $"Unlocked {obj}" : $"Locked {obj}");
                 break;
             case GameTypeEnum.FightingGame:
-                //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.FightingGame);
+                Debug.LogError(gameType.IsUnlocked ? $"Unlocked {obj}" : $"Locked {obj}");
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
         }
     }
 
-    private static void OnNpcInternalTriggerEnter(GameTypeEnum obj)
+    private void SetLockedState(GameTypeEnum gameTypeEnum, bool state)
     {
-        Debug.LogError($"{obj} NPC tutorial");
-        switch (obj)
+        var npcGameType = npcTypes.Find(a => a.GameTypeEnum == gameTypeEnum);
+        if (npcGameType)
         {
-            //TODO: Handle NPC Tutorial and Dialogs call here
-            case GameTypeEnum.Match3:
-                break;
-            case GameTypeEnum.BrickBreaker:
-                break;
-            case GameTypeEnum.NinJump:
-                break;
-            case GameTypeEnum.FightingGame:
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
+            npcGameType.IsUnlocked = state;
+        }
+        
+        var portalGameType = gamePortalTypes.Find(a => a.GameTypeEnum == gameTypeEnum);
+        if (portalGameType)
+        {
+            portalGameType.IsUnlocked = state;
         }
     }
 }

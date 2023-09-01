@@ -1,6 +1,5 @@
-using System;
+using UI;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class AppController : MonoBehaviour
 {

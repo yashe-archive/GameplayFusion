@@ -11,12 +11,26 @@ public enum GameTypeEnum
 
 public class GameType : MonoBehaviour
 {
-    public Action<GameTypeEnum> OnInternalTriggerEnter;
-    [SerializeField]private GameTypeEnum gameType;
+    public Action<GameTypeEnum,GameType> OnInternalTriggerEnter;
 
+    [field: SerializeField]
+    public GameTypeEnum GameTypeEnum
+    {
+        get;
+        private set;
+    }
+
+    //TODO: Remove SerializedField when done with testing
+    [field: SerializeField]
+    public bool IsUnlocked
+    {
+        get;
+        set;
+    }
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if(!other.CompareTag("Player")) return;
-        OnInternalTriggerEnter?.Invoke(gameType);
+        OnInternalTriggerEnter?.Invoke(GameTypeEnum, this);
     }
 }
