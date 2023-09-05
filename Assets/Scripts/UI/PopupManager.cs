@@ -47,7 +47,7 @@ namespace UI
             //Game Exit Subscriptions
             _popupReferenceController.GameExitViewPresenter.OnExitButtonClicked += OnExitButtonClicked;
         }
-
+        
         private void Unsubscribe()
         {
             if (_popupReferenceController == null)
@@ -73,7 +73,7 @@ namespace UI
             _popupReferenceController.GameExitViewPresenter.OnExitButtonClicked -= OnExitButtonClicked;
         }
 
-        private void OnReplayButtonClicked()
+        private static void OnReplayButtonClicked()
         {
             //Handle game specific replay state
             Debug.LogError("Replay Button Clicked");
@@ -112,21 +112,16 @@ namespace UI
             popup.OnShow();
             _activePopup = popup;
         }
-
-        private void SetupLastPopupList(PopupBase popupBase)
-        {
-            _previousPopups.Add(popupBase);
-        }
-
-        private void OnExitButtonClicked()
+        
+        private static void OnExitButtonClicked()
         {
             Application.Quit();
         }
-
+        
         public void ClearLastPopup()
         {
             if(_activePopup == null) return;
-            SetupLastPopupList(_activePopup);
+            _previousPopups.Add(_activePopup);
             _activePopup.OnHide();
             _activePopup = null;
         }

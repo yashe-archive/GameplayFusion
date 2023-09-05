@@ -26,50 +26,7 @@ public class NpcManager : MonoBehaviour
         SetLockedState(GameTypeEnum.NinJump, false);
         SetLockedState(GameTypeEnum.FightingGame, false);
     }
-
-    private void OnPortalInternalTriggerEnter(GameTypeEnum obj, GameType gameType)
-    {
-        Debug.LogError($"{obj} Game Loading");
-        switch (obj)
-        {
-            //TODO: Handle Scene Switching when ready
-            case GameTypeEnum.Match3:
-                if (gameType.IsUnlocked)
-                {
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
-                    break;
-                }
-                else
-                    break;
-            case GameTypeEnum.BrickBreaker:
-                if (gameType.IsUnlocked)
-                {
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BrickBreakerGame);
-                    break;
-                }
-                else
-                    break;
-            case GameTypeEnum.NinJump:
-                if (gameType.IsUnlocked)
-                {
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJump);
-                    break;
-                }
-                else
-                    break;
-            case GameTypeEnum.FightingGame:
-                if (gameType.IsUnlocked)
-                {
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.FightingGame);
-                    break;
-                }
-                else
-                    break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
-        }
-    }
-
+    
     private static void OnNpcInternalTriggerEnter(GameTypeEnum obj, GameType gameType)
     {
         switch (obj)
@@ -87,6 +44,64 @@ public class NpcManager : MonoBehaviour
             case GameTypeEnum.FightingGame:
                 Debug.LogError(gameType.IsUnlocked ? $"Unlocked {obj}" : $"Locked {obj}");
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
+        }
+    }
+    
+    private static void OnPortalInternalTriggerEnter(GameTypeEnum obj, GameType gameType)
+    {
+        switch (obj)
+        {
+            //TODO: Handle Scene Switching when ready
+            case GameTypeEnum.Match3:
+                if (gameType.IsUnlocked)
+                {
+                    Debug.LogError($"{obj} Game Loading");
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
+                    break;
+                }
+                else
+                {
+                    //Add Locked State logic/sequence here
+                    break;
+                }
+            case GameTypeEnum.BrickBreaker:
+                if (gameType.IsUnlocked)
+                {
+                    Debug.LogError($"{obj} Game Loading");
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.BrickBreakerGame);
+                    break;
+                }
+                else
+                {
+                    //Add Locked State logic/sequence here
+                    break;
+                }
+            case GameTypeEnum.NinJump:
+                if (gameType.IsUnlocked)
+                {
+                    Debug.LogError($"{obj} Game Loading");
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJump);
+                    break;
+                }
+                else
+                {
+                    //Add Locked State logic/sequence here
+                    break;
+                }
+            case GameTypeEnum.FightingGame:
+                if (gameType.IsUnlocked)
+                {
+                    Debug.LogError($"{obj} Game Loading");
+                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.FightingGame);
+                    break;
+                }
+                else
+                {
+                    //Add Locked State logic/sequence here
+                    break;
+                }
             default:
                 throw new ArgumentOutOfRangeException(nameof(obj), obj, null);
         }

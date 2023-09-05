@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,21 +10,23 @@ namespace UI
         Options,
         Replay,
         Exit,
+        BaseGameMenu,
     }
-
+    
     public abstract class PopupBase : MonoBehaviour
     {
         [SerializeField] private Button closeButton;
-        public Action OnCloseButtonClicked;
-
+        
         public PopupType popupType;
     
         public virtual void OnShow()
         {
+            var popupInstance = AppController.AppControllerInstance.popupReferenceControllerInstance;
             if (closeButton != null)
             {
                 closeButton.onClick.RemoveAllListeners();
                 closeButton.onClick.AddListener(OnHide);
+                popupInstance.OnBackButtonClicked?.Invoke();
             }
             gameObject.SetActive(true);
         }

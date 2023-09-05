@@ -5,7 +5,7 @@ public class AppController : MonoBehaviour
 {
     public SceneSwitcher sceneSwitcherInstance;
     public PopupReferenceController popupReferenceControllerInstance;
-    public PopupManager PopupManagerInstance;
+    private PopupManager _popupManagerInstance;
     public static AppController AppControllerInstance;
 
     private void Awake()
@@ -13,13 +13,12 @@ public class AppController : MonoBehaviour
         DontDestroyOnLoad(this);
         AppControllerInstance = this;
         
-        PopupManagerInstance = new PopupManager();
-        
+        _popupManagerInstance = new PopupManager();
     }
 
     private void Update()
     {
         if(Input.GetKey(KeyCode.Escape))
-            PopupManagerInstance.ClearLastPopup();
+            _popupManagerInstance.ClearLastPopup();
     }
 }
