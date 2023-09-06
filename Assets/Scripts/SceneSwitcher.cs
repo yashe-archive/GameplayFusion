@@ -8,10 +8,9 @@ public enum SceneType
     BaseGame,
     Match3Game,
     BrickBreakerGame,
-    VerticalScroller,
+    NinJump,
     FightingGame
 }
-
 
 public class SceneSwitcher : MonoBehaviour
 {
@@ -30,10 +29,10 @@ public class SceneSwitcher : MonoBehaviour
         _callback?.Invoke();
     }
 
-    public void SwitchToScene(SceneType sceneType,Action callback)
+    public void SwitchToScene(SceneType sceneType, Action callback = null)
     {
         //Add switch case for each SceneType if needed
         _callback = callback;
-        SceneManager.LoadScene(sceneType.ToString(), LoadSceneMode.Additive);
+        SceneManager.LoadScene(sceneType.ToString(), LoadSceneMode.Single);
     }
 }
