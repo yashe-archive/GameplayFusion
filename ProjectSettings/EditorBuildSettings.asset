@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BaseGame.unity
     guid: ca43389bd051b461fb43fb66396cfb49
+  - enabled: 1
+    path: Assets/Scenes/Match3Game.unity
+    guid: c9f7edf28116248a39ff4913186363f3
   m_configObjects: {}

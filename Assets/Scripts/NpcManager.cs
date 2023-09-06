@@ -58,7 +58,7 @@ public class NpcManager : MonoBehaviour
                 if (gameType.IsUnlocked)
                 {
                     Debug.LogError($"{obj} Game Loading");
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
+                    AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.Match3Game);
                     break;
                 }
                 else
