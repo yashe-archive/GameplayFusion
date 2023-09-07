@@ -861,12 +861,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 67.1
+  m_fontSize: 50
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -998,12 +998,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 50
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1085,8 +1085,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -723.4474}
-  m_SizeDelta: {x: 546.67944, y: 120}
+  m_AnchoredPosition: {x: 275.281, y: -872.4997}
+  m_SizeDelta: {x: 430.562, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &322605540
 MonoBehaviour:
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 322605541}
   m_OnClick:
     m_PersistentCalls:
@@ -2036,12 +2036,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 50
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -2995,8 +2995,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -443.06845}
-  m_SizeDelta: {x: 546.67944, y: 150}
+  m_AnchoredPosition: {x: 275.281, y: -532.4998}
+  m_SizeDelta: {x: 430.562, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &886171897
 GameObject:
@@ -3433,8 +3433,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -142.68948}
-  m_SizeDelta: {x: 646.67944, y: 150}
+  m_AnchoredPosition: {x: 275.281, y: -172.49994}
+  m_SizeDelta: {x: 530.562, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1063183528
 GameObject:
@@ -4423,8 +4423,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -147.68948}
-  m_SizeDelta: {x: 546.67944, y: 150}
+  m_AnchoredPosition: {x: 275.281, y: -177.49994}
+  m_SizeDelta: {x: 430.562, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1397659403
 GameObject:
@@ -4528,8 +4528,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 493.75958, y: -75}
-  m_SizeDelta: {x: 265.83972, y: 110}
+  m_AnchoredPosition: {x: 406.6715, y: -75}
+  m_SizeDelta: {x: 207.781, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1427846381
 MonoBehaviour:
@@ -4570,7 +4570,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1427846382}
   m_OnClick:
     m_PersistentCalls:
@@ -4967,7 +4967,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 46.229095}
+  m_SizeDelta: {x: 0, y: 100}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1562953217
 MonoBehaviour:
@@ -5016,7 +5016,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.6
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5492,8 +5492,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -713.4474}
-  m_SizeDelta: {x: 646.67944, y: 150}
+  m_AnchoredPosition: {x: 275.281, y: -862.4997}
+  m_SizeDelta: {x: 530.562, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1723788325
 MonoBehaviour:
@@ -5558,8 +5558,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 152.91986, y: -75}
-  m_SizeDelta: {x: 265.83972, y: 110}
+  m_AnchoredPosition: {x: 123.8905, y: -75}
+  m_SizeDelta: {x: 207.781, y: 110}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1763961183
 MonoBehaviour:
@@ -5677,8 +5677,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 333.33972, y: -428.06845}
-  m_SizeDelta: {x: 646.67944, y: 150}
+  m_AnchoredPosition: {x: 275.281, y: -517.4998}
+  m_SizeDelta: {x: 530.562, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1786621440
 GameObject:
@@ -6382,12 +6382,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 67.1
+  m_fontSize: 50
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 50
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -6986,7 +6986,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 46.229095}
+  m_SizeDelta: {x: 0, y: 100}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2144432516
 MonoBehaviour:
@@ -7037,7 +7037,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40.6
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
