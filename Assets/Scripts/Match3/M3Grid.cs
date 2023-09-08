@@ -2,23 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Match3
 {
     public class M3Grid : MonoBehaviour
     {
+        [Header("Settings")]
         [SerializeField] private int xDim;
         [SerializeField] private int yDim;
         [SerializeField] private float fillTime;
         [SerializeField] private float refillTime;
+        
+        [Space]
+        [Header("References")]
         [SerializeField] private M3PiecePrefab[] piecePrefabsArray;
         [SerializeField] private GameObject backgroundPrefab;
         [SerializeField] private M3LevelBase m3LevelBase;
         [SerializeField] private Transform bgParentTransform;
         [SerializeField] private Transform tileParentTransform;
+        
+        [Space]
+        [Header("TEMPORARY")]
         [SerializeField] private bool gameOver;
         
-        public bool IsFilling { get; private set; }
+        public static bool IsFilling { get; private set; }
 
         private Dictionary<M3PieceType, GameObject> _piecePrefabDict = new();
         private M3GamePiece[,] _pieces;
@@ -29,11 +37,42 @@ namespace Match3
         {
             _piecePrefabDict.Clear();
             _piecePrefabDict = piecePrefabsArray.ToDictionary(a => a.type, a => a.prefab);
-            
-            CreateGridBackGround();
-            
             _pieces = new M3GamePiece[xDim, yDim];
             
+            CreateGridBackGround();
+            CreateEmptyCells();
+            StartCoroutine(FillGrid());
+
+            Unsubscribe();
+            Subscribe();
+        }
+
+        private void OnDestroy()
+        {
+            Unsubscribe();
+        }
+
+        private void Subscribe()
+        {
+            m3LevelBase.OnGameOver += SetGameOver;
+        }
+
+        private void Unsubscribe()
+        {
+            m3LevelBase.OnGameOver -= SetGameOver;
+        }
+
+        private void CreateGridBackGround()
+        {
+            for (var x = 0; x < xDim; x++)
+            {
+                for (var y = 0; y < yDim; y++)
+                    Instantiate(backgroundPrefab, GetWorldPosition(x, y), Quaternion.identity, bgParentTransform);
+            }
+        }
+
+        private void CreateEmptyCells()
+        {
             for (var x = 0; x < xDim; x++)
             {
                 for (var y = 0; y < yDim; y++)
@@ -42,31 +81,29 @@ namespace Match3
                     SpawnNewPiece(x, y, M3PieceType.Empty);
                 }
             }
-            
-            StartCoroutine(FillGrid());
         }
 
-        private void CreateGridBackGround()
+        private void SetGameOver()
         {
-            for (var x = 0; x < xDim; x++)
-            for (var y = 0; y < yDim; y++)
-                Instantiate(backgroundPrefab, GetWorldPosition(x, y), Quaternion.identity, bgParentTransform);
+            gameOver = true;
         }
 
         private IEnumerator FillGrid()
         {
             var needsRefill = true;
             IsFilling = true;
-            while (needsRefill)
+            while(needsRefill)
             {
-                yield return new WaitForSeconds(fillTime);
-                while (FillStep())
+                do
+                {
                     yield return new WaitForSeconds(fillTime);
-                needsRefill = ClearAllValidMatches();
-                if (needsRefill)
-                    yield return new WaitForSeconds(refillTime);
+                }while(FillStep());
 
+                needsRefill = ClearAllValidMatches();
+                if(needsRefill)
+                    yield return new WaitForSeconds(refillTime);
             }
+
             IsFilling = false;
         }
 
@@ -100,7 +137,6 @@ namespace Match3
                 if (pieceBelow.Type != M3PieceType.Empty) continue;
                 Destroy(pieceBelow.gameObject);
                 var newPiece = Instantiate(_piecePrefabDict[M3PieceType.Normal], GetWorldPosition(x, -3), Quaternion.identity, tileParentTransform);
-                newPiece.SetActive(false);
                 _pieces[x, 0] = newPiece.GetComponent<M3GamePiece>();
                 _pieces[x, 0].Init(x, -1, this, M3PieceType.Normal);
                 _pieces[x, 0].M3MovableComponent.Move(x, 0, fillTime);
@@ -117,7 +153,6 @@ namespace Match3
             return position; 
         }
         
-
         private void SpawnNewPiece(int x, int y, M3PieceType type)
         {
             var newPiece = Instantiate(_piecePrefabDict[type], GetWorldPosition(x, y), Quaternion.identity, tileParentTransform);
@@ -160,23 +195,7 @@ namespace Match3
                 m3LevelBase.OnMove();
             }
         }
-
-        public void PressPiece(M3GamePiece piece)
-        {
-            _pressedPiece = piece;
-        }
-
-        public void EnterPiece(M3GamePiece piece)
-        {
-            _enteredPiece = piece;
-        }
-
-        public void ReleasePiece()
-        {
-            if (IsAdjacent(_pressedPiece, _enteredPiece)) 
-                SwapPieces(_pressedPiece, _enteredPiece);
-        }
-
+        
         private List<M3GamePiece> GetMatch(M3GamePiece piece, int newX, int newY)
         {
             if (!piece.IsColored) return null;
@@ -248,14 +267,26 @@ namespace Match3
         {
             if (!_pieces[x, y].IsClearable || _pieces[x, y].M3ClearableComponent.IsCleared) 
                 return false;
-            _pieces[x, y].M3ClearableComponent.Clear(null);
+            _pieces[x, y].M3ClearableComponent.Clear();
+            M3LevelBase.OnPieceCleared(_pieces[x,y]);
             SpawnNewPiece(x, y, M3PieceType.Empty);
             return true;
         }
 
-        public void GameOver()
+        public void PressPiece(M3GamePiece piece)
         {
-            gameOver = true;
+            _pressedPiece = piece;
+        }
+
+        public void EnterPiece(M3GamePiece piece)
+        {
+            _enteredPiece = piece;
+        }
+
+        public void ReleasePiece()
+        {
+            if(IsAdjacent(_pressedPiece, _enteredPiece)) 
+                SwapPieces(_pressedPiece, _enteredPiece);
         }
     }
 }

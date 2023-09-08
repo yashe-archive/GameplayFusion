@@ -11,6 +11,7 @@ namespace Match3
         private const float ClearAnimationDuration = 0.5f;
         
         [SerializeField] private Animator animator;
+        
         private M3GamePiece _piece;
         
         public bool IsCleared { get; private set;}
@@ -20,20 +21,18 @@ namespace Match3
             _piece = GetComponent<M3GamePiece>();
         }
 
-        public void Clear(Action callback)
+        public void Clear()
         {
-            M3LevelBase.OnPieceCleared(_piece);
             IsCleared = true;
-            StartCoroutine(ClearCoroutine(callback));
+            StartCoroutine(ClearCoroutine());
         }
         
-        private IEnumerator ClearCoroutine(Action callback)
+        private IEnumerator ClearCoroutine()
         { 
             if (!animator) yield break;
             animator.Play(ClearAnimation);
             yield return new WaitForSeconds(ClearAnimationDuration);
             Destroy(gameObject);
-            callback?.Invoke();
         }
     }
 }

@@ -1,5 +1,7 @@
+using System;
 using UI;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AppController : MonoBehaviour
 {
@@ -7,18 +9,52 @@ public class AppController : MonoBehaviour
     public PopupReferenceController popupReferenceControllerInstance;
     private PopupManager _popupManagerInstance;
     public static AppController AppControllerInstance;
+    [SerializeField] private InputAction backButtonInputAction;
 
     private void Awake()
     {
+        if (AppControllerInstance == null)
+        {
+            AppControllerInstance = this;
+        }
+        else
+        {
+            Destroy(this);
+        }
         DontDestroyOnLoad(this);
-        AppControllerInstance = this;
-        
+        Application.targetFrameRate = -1;
         _popupManagerInstance = new PopupManager();
+        backButtonInputAction.performed -= OnBackButtonPressed;
+        backButtonInputAction.performed += OnBackButtonPressed;
+        backButtonInputAction.Enable();
     }
-
-    private void Update()
+    
+    private void OnDisable()
     {
-        if(Input.GetKey(KeyCode.Escape))
-            _popupManagerInstance.ClearLastPopup();
+        backButtonInputAction.Disable();
+    }
+    
+    private void OnBackButtonPressed(InputAction.CallbackContext obj)
+    {
+        switch (sceneSwitcherInstance.CurrentSceneType)
+        {
+            case SceneType.MainMenu:
+                 popupReferenceControllerInstance.OnBackButtonClicked?.Invoke();
+                break;
+            case SceneType.BaseGame:
+                //sceneSwitcherInstance.SwitchToScene(SceneType.MainMenu);
+                break;
+            case SceneType.Match3Game:
+                //sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame);
+                break;
+            case SceneType.BrickBreakerGame:
+                break;
+            case SceneType.NinJump:
+                break;
+            case SceneType.FightingGame:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
     }
 }

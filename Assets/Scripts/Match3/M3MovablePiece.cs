@@ -8,7 +8,6 @@ namespace Match3
     public class M3MovablePiece : MonoBehaviour
     {
         private M3GamePiece _piece;
-        
         private IEnumerator _moveCoroutine;
 
         private void Awake()
@@ -25,7 +24,6 @@ namespace Match3
             }
 
             _moveCoroutine = MoveCoroutine(newX, newY, time);
-            gameObject.SetActive(true);
             StartCoroutine(_moveCoroutine);
         }
 

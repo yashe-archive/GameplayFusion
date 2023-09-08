@@ -1,4 +1,5 @@
 using System;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public enum GameTypeEnum
@@ -17,7 +18,7 @@ public class GameType : MonoBehaviour
     public GameTypeEnum GameTypeEnum
     {
         get;
-        private set;
+        [UsedImplicitly] private set;
     }
 
     //TODO: Remove SerializedField when done with testing

@@ -632,7 +632,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1350462581
 MonoBehaviour:
@@ -689,14 +689,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1518257480}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1884136665}
   - {fileID: 795484733}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1518257482
 MonoBehaviour:
@@ -711,14 +711,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   xDim: 5
-  yDim: 5
+  yDim: 7
   fillTime: 0.1
-  refillTime: 0.2
+  refillTime: 0.3
   piecePrefabsArray:
   - type: 0
     prefab: {fileID: 6223252865090347379, guid: 39af2982481e349fba8d7c7cbd5bbd2b, type: 3}
   - type: 1
     prefab: {fileID: 6223252865090347379, guid: cbd42356e4d5e4eadb77e4db2cb3119e, type: 3}
+  - type: 2
+    prefab: {fileID: 6223252865090347379, guid: 2378d4c81356f401182a9d71030a2cbe, type: 3}
   backgroundPrefab: {fileID: 235624140851985024, guid: 55bf78de9ae154ccb8d456e487079880, type: 3}
   m3LevelBase: {fileID: 1762239344}
   bgParentTransform: {fileID: 1884136665}
@@ -755,10 +757,10 @@ RectTransform:
   m_Father: {fileID: 119781252}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1533521873
 GameObject:
@@ -926,10 +928,10 @@ RectTransform:
   m_Father: {fileID: 119781252}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1762239342
 GameObject:
@@ -961,7 +963,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1762239344
 MonoBehaviour:
@@ -975,7 +977,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7428ce238497e40e9acbb565e1a70ef9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m3Grid: {fileID: 1518257482}
   m3TopHud: {fileID: 1348015224}
   movesLimit: 15
 --- !u!1 &1884136664

@@ -21,12 +21,14 @@ namespace UI
     
         public virtual void OnShow()
         {
-            var popupInstance = AppController.AppControllerInstance.popupReferenceControllerInstance;
             if (closeButton != null)
             {
                 closeButton.onClick.RemoveAllListeners();
-                closeButton.onClick.AddListener(OnHide);
-                popupInstance.OnBackButtonClicked?.Invoke();
+                closeButton.onClick.AddListener(() =>
+                {
+                    OnHide();
+                    AppController.AppControllerInstance.popupReferenceControllerInstance.OnBackButtonClicked?.Invoke();
+                });
             }
             gameObject.SetActive(true);
         }

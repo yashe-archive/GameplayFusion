@@ -11,7 +11,6 @@ namespace Match3
         Purple = 3,
         Blue = 4,
         Yellow = 5,
-        Collectible = 6,
     }
 
     [Serializable]
