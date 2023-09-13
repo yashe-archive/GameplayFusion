@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6223252865090347382}
   - component: {fileID: 6223252865090347383}
   - component: {fileID: 6423979043340707397}
+  - component: {fileID: 9111191500082584580}
   m_Layer: 0
   m_Name: M3CollectibleTile
   m_TagString: Untagged
@@ -52,6 +53,7 @@ MonoBehaviour:
   <M3MovableComponent>k__BackingField: {fileID: 6223252865090347381}
   <M3ColorComponent>k__BackingField: {fileID: 0}
   <M3ClearableComponent>k__BackingField: {fileID: 6223252865090347382}
+  <M3CollectibleComponent>k__BackingField: {fileID: 9111191500082584580}
 --- !u!114 &6223252865090347381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,6 +126,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &9111191500082584580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6223252865090347379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2ed859af8eab4de99aac7a39703c80e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6223252865283734424
 GameObject:
   m_ObjectHideFlags: 0

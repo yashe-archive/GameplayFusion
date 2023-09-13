@@ -19033,6 +19033,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 92549425312988619, guid: 73fb91d21e62a4583bec61a12a90179d, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Gamepad
+      objectReference: {fileID: 0}
     - target: {fileID: 7803068753971692605, guid: 73fb91d21e62a4583bec61a12a90179d, type: 3}
       propertyPath: m_Name
       value: Player

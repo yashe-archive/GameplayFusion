@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
             moveSpeed * Time.fixedDeltaTime + collisionOffset); //The amount to cast equal to the movement plus an offset
         
         if (count != 0) return false;
-        _rb.MovePosition(_rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+        _rb.MovePosition(_rb.position + direction * (moveSpeed * Time.fixedDeltaTime));
         return true;
     }
 

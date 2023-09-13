@@ -1,16 +1,17 @@
 using System;
+using JetBrains.Annotations;
 using UnityEngine;
 
 namespace Match3
 {
     public enum M3ColorType
     {
-        None = 0,
-        Red = 1,
-        Green = 2,
-        Purple = 3,
-        Blue = 4,
-        Yellow = 5,
+        [UsedImplicitly] None = 0,
+        [UsedImplicitly] Red = 1,
+        [UsedImplicitly] Green = 2,
+        [UsedImplicitly] Purple = 3,
+        [UsedImplicitly] Blue = 4,
+        [UsedImplicitly] Yellow = 5,
     }
 
     [Serializable]

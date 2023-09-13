@@ -8,12 +8,14 @@ namespace Match3
         [field: SerializeField] public M3MovablePiece M3MovableComponent { get; [UsedImplicitly] private set; }
         [field: SerializeField] public M3ColorPiece M3ColorComponent { get; [UsedImplicitly] private set; }
         [field: SerializeField] public M3ClearablePiece M3ClearableComponent { get; [UsedImplicitly] private set;}
+        [field: SerializeField] public M3CollectiblePiece M3CollectibleComponent { get; [UsedImplicitly] private set;}
         public M3PieceType Type { get; private set; }
         public M3Grid M3GridRef { get; private set; }
         public bool IsMovable => M3MovableComponent != null;
         public bool IsColored => M3ColorComponent != null;
         public bool IsClearable => M3ClearableComponent != null;
-        
+        public bool IsCollectible => M3CollectibleComponent != null;
+
         private int _x;
         private int _y;
 

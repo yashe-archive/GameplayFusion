@@ -4,31 +4,21 @@ using UnityEngine;
 
 namespace Match3
 {
-    [RequireComponent(typeof(M3GamePiece))]
     public sealed class M3ClearablePiece : MonoBehaviour
     {
         private const string ClearAnimation = "ClearAnimation";
-        private const float ClearAnimationDuration = 0.5f;
-        
+        private const float ClearAnimationDuration = 0.2f;
         [SerializeField] private Animator animator;
-        
-        private M3GamePiece _piece;
-        
-        public bool IsCleared { get; private set;}
-
-        private void Awake()
-        {
-            _piece = GetComponent<M3GamePiece>();
-        }
+        public bool IsCleared { get; private set; }
 
         public void Clear()
         {
             IsCleared = true;
             StartCoroutine(ClearCoroutine());
         }
-        
+
         private IEnumerator ClearCoroutine()
-        { 
+        {
             if (!animator) yield break;
             animator.Play(ClearAnimation);
             yield return new WaitForSeconds(ClearAnimationDuration);
