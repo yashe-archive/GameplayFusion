@@ -111,14 +111,22 @@ namespace UI
             var popup = _popupReferenceController.OptionsMenuViewPresenter;
             popup.OnShow();
             _activePopup = popup;
+        }  
+        
+        private void ExitButtonClickedHandler()
+        {
+            ClearLastPopup();
+            var popup = _popupReferenceController.GameExitViewPresenter;
+            popup.OnShow();
+            _activePopup = popup;
         }
         
         private static void OnExitButtonClicked()
         {
             Application.Quit();
         }
-        
-        public void ClearLastPopup()
+
+        private void ClearLastPopup()
         {
             if(_activePopup == null) return;
             _previousPopups.Add(_activePopup);
@@ -128,7 +136,20 @@ namespace UI
 
         private void OnBackButtonClicked()
         {
+            if (_previousPopups == null || _previousPopups.Count == 0)
+            {
+                if (_activePopup && _activePopup.popupType == PopupType.Main) 
+                    ExitButtonClickedHandler();
+                return;
+            }
+            
             var popup = _previousPopups.Last();
+            if (_activePopup)
+            {
+                _activePopup.OnHide();
+                _activePopup = null;
+                _activePopup = popup;
+            }
             popup.OnShow();
             _previousPopups.Remove(popup);
         }

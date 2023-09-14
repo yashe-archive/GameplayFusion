@@ -14,11 +14,14 @@ public enum SceneType
 
 public class SceneSwitcher : MonoBehaviour
 {
+    public SceneType CurrentSceneType { get; private set; }
+
     private Action _callback;
     
     private void Awake()
     {
         _callback = null;
+        CurrentSceneType = SceneType.MainMenu;
         
         SceneManager.sceneLoaded -= SceneManagerOnSceneLoaded;
         SceneManager.sceneLoaded += SceneManagerOnSceneLoaded;
@@ -26,6 +29,10 @@ public class SceneSwitcher : MonoBehaviour
 
     private void SceneManagerOnSceneLoaded(Scene arg0, LoadSceneMode arg1)
     {
+        if (Enum.TryParse(arg0.name, true, out SceneType sceneType))
+        {
+            CurrentSceneType = sceneType;
+        }
         _callback?.Invoke();
     }
 

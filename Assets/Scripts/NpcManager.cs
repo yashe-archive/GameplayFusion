@@ -20,7 +20,8 @@ public class NpcManager : MonoBehaviour
             portalType.OnInternalTriggerEnter -= OnPortalInternalTriggerEnter;
             portalType.OnInternalTriggerEnter += OnPortalInternalTriggerEnter;
         }
-
+        
+        //TODO: Move to a different script and link to Player Prefs
         SetLockedState(GameTypeEnum.Match3, true);
         SetLockedState(GameTypeEnum.BrickBreaker, false);
         SetLockedState(GameTypeEnum.NinJump, false);
