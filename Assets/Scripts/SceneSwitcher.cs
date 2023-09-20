@@ -8,7 +8,7 @@ public enum SceneType
     BaseGame,
     Match3Game,
     BrickBreakerGame,
-    NinJump,
+    NinJumpGame,
     FightingGame
 }
 

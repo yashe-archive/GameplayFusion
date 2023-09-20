@@ -12,7 +12,7 @@ public enum GameTypeEnum
 
 public class GameType : MonoBehaviour
 {
-    public Action<GameTypeEnum,GameType> OnInternalTriggerEnter;
+    public Action<GameType> OnInternalTriggerEnter;
 
     [field: SerializeField]
     public GameTypeEnum GameTypeEnum
@@ -32,6 +32,6 @@ public class GameType : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if(!other.CompareTag("Player")) return;
-        OnInternalTriggerEnter?.Invoke(GameTypeEnum, this);
+        OnInternalTriggerEnter?.Invoke(this);
     }
 }

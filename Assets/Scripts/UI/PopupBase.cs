@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,20 +6,19 @@ namespace UI
 {
     public enum PopupType
     {
-        Main,
-        Settings,
-        Options,
-        Replay,
-        Exit,
-        BaseGameMenu,
+        [UsedImplicitly] Main,
+        [UsedImplicitly] Settings,
+        [UsedImplicitly] Options,
+        [UsedImplicitly] Replay,
+        [UsedImplicitly] Exit,
+        [UsedImplicitly] BaseGameMenu,
     }
-    
+
     public abstract class PopupBase : MonoBehaviour
     {
         [SerializeField] private Button closeButton;
-        
         public PopupType popupType;
-    
+
         public virtual void OnShow()
         {
             if (closeButton != null)
@@ -30,6 +30,7 @@ namespace UI
                     AppController.AppControllerInstance.popupReferenceControllerInstance.OnBackButtonClicked?.Invoke();
                 });
             }
+
             gameObject.SetActive(true);
         }
 
@@ -39,6 +40,7 @@ namespace UI
             {
                 closeButton.onClick.RemoveAllListeners();
             }
+
             gameObject.SetActive(false);
         }
     }

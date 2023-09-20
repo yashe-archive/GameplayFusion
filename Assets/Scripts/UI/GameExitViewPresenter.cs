@@ -7,7 +7,6 @@ namespace UI
     public class GameExitViewPresenter : PopupBase
     {
         public Action OnExitButtonClicked;
-    
         [SerializeField] private Button exitButton;
 
         public override void OnShow()
@@ -15,10 +14,7 @@ namespace UI
             base.OnShow();
             if (exitButton == null) return;
             exitButton.onClick.RemoveAllListeners();
-            exitButton.onClick.AddListener(() =>
-            {
-                OnExitButtonClicked?.Invoke();
-            });
+            exitButton.onClick.AddListener(() => { OnExitButtonClicked?.Invoke(); });
         }
 
         public override void OnHide()
@@ -27,6 +23,7 @@ namespace UI
             {
                 exitButton.onClick.RemoveAllListeners();
             }
+
             base.OnHide();
         }
     }

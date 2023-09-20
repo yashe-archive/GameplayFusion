@@ -14,13 +14,9 @@ public class AppController : MonoBehaviour
     private void Awake()
     {
         if (AppControllerInstance == null)
-        {
             AppControllerInstance = this;
-        }
         else
-        {
             Destroy(this);
-        }
         DontDestroyOnLoad(this);
         Application.targetFrameRate = -1;
         _popupManagerInstance = new PopupManager();
@@ -31,6 +27,7 @@ public class AppController : MonoBehaviour
     
     private void OnDisable()
     {
+        backButtonInputAction.performed -= OnBackButtonPressed;
         backButtonInputAction.Disable();
     }
     
@@ -48,10 +45,13 @@ public class AppController : MonoBehaviour
                 //sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame);
                 break;
             case SceneType.BrickBreakerGame:
+                //sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame);
                 break;
-            case SceneType.NinJump:
+            case SceneType.NinJumpGame:
+                //sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame);
                 break;
             case SceneType.FightingGame:
+                //sceneSwitcherInstance.SwitchToScene(SceneType.BaseGame);
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
