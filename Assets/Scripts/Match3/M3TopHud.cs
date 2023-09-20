@@ -5,7 +5,7 @@ namespace Match3
 {
     public class M3TopHud : MonoBehaviour
     {
-        [SerializeField] private M3GameOverViewPresenter m3GameOverViewPresenter;
+        [SerializeField] private GameOverViewPresenter gameOverViewPresenter;
         [SerializeField] private TextMeshProUGUI remainingText;
         
         public void SetRemainingMoves(int countText)
@@ -15,12 +15,12 @@ namespace Match3
         
         public void OnGameWin()
         {
-            m3GameOverViewPresenter.ShowWin();
+            gameOverViewPresenter.ShowWin();
         }
 
         public void OnGameLose()
         {
-            m3GameOverViewPresenter.ShowLose();
+            gameOverViewPresenter.ShowLose();
         }
     }
 }

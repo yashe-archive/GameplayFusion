@@ -24,7 +24,7 @@ public class NpcManager : MonoBehaviour
         //TODO: Move to a different script and link to Player Prefs
         SetLockedState(GameTypeEnum.Match3, true);
         SetLockedState(GameTypeEnum.BrickBreaker, false);
-        SetLockedState(GameTypeEnum.NinJump, false);
+        SetLockedState(GameTypeEnum.NinJump, true);
         SetLockedState(GameTypeEnum.FightingGame, false);
     }
 
@@ -90,7 +90,7 @@ public class NpcManager : MonoBehaviour
                 if (gameType.IsUnlocked)
                 {
                     Debug.LogError($"{gameType.GameTypeEnum} Game Loading");
-                    //AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJump);
+                    AppController.AppControllerInstance.sceneSwitcherInstance.SwitchToScene(SceneType.NinJumpGame);
                     break;
                 }
                 else

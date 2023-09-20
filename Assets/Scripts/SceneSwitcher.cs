@@ -33,6 +33,8 @@ public class SceneSwitcher : MonoBehaviour
         {
             CurrentSceneType = sceneType;
         }
+
+        Time.timeScale = 1;
         _callback?.Invoke();
     }
 
