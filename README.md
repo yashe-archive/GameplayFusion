@@ -32,6 +32,19 @@ GameplayFusion was conceived as a collection of mini-game prototypes, each explo
 - Unity Input System
 - Multiple gameplay styles within a single project
 
+## Repository Structure
+
+The original development branches have been preserved to reflect the experimental nature of the project.
+
+| Branch | Description |
+|---|---|
+| [main](../../tree/main) | Project documentation and overview |
+| [master](../../tree/master) | Initial project setup |
+| [dev](../../tree/dev) | Match-3 gameplay implementation |
+| [Ninjump](../../tree/Ninjump) | Latest gameplay development and puzzle iterations |
+
+Development branches remain separate to preserve their original implementations and development history.
+
 ## Technologies
 
 - Unity
