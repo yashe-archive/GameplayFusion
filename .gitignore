@@ -26,6 +26,15 @@
 # Visual Studio cache directory
 .vs/
 
+# macOS generated files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows generated files
+Thumbs.db
+Desktop.ini
+
 # Gradle cache directory
 .gradle/
 
